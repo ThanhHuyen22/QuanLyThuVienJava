@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page contentType="text/html" pageEncoding="UTF-8"%>
 <html>
     <head>
@@ -6,6 +7,7 @@
         <%@ include file="layout/header.jsp" %>
     </head>
     <body>
+
         <%@ include file="layout/nav.jsp" %>
 
         <div class="container-fluid">
@@ -31,7 +33,7 @@
                                 <form class="row g-3 mb-3" action="docgia" method="post">
                                     <input type="hidden" name="action" value="search" />
                                     <div class="col-md-6">
-                                        <input type="text" name="hoten" value="" class="form-control" placeholder="Nhập tên độc giả cần tra cứu...">
+                                        <input type="text" name="hoten" value="${param.hoten}" class="form-control" placeholder="Nhập tên độc giả cần tra cứu...">
                                     </div>
                                     <div class="col-md-3">
                                         <button type="submit" class="btn btn-primary">
@@ -54,39 +56,26 @@
                                                 <th>Thao tác</th>
                                             </tr>
                                         </thead>
-                                        <tbody>                                         
-                                            <tr>
-                                                <td>1</td>
-                                                <td>Nguyễn Văn A</td>
-                                                <td>2001-05-12</td>
-                                                <td>123 Trần Hưng Đạo, Q.1</td>
-                                                <td>0912345678</td>
-                                                <td>a.nguyen@gmail.com</td>
-                                                <td>
-                                                    <button class="btn btn-warning btn-sm btnEdit" data-bs-toggle="modal" data-bs-target="#modalEditReader">
-                                                        <i class="bi bi-pencil-square"></i>
-                                                    </button>
-                                                    <button class="btn btn-danger btn-sm">
-                                                        <i class="bi bi-trash"></i>
-                                                    </button>
-                                                </td>
-                                            </tr>                                        
-                                            <tr>
-                                                <td>2</td>
-                                                <td>Trần Thị B</td>
-                                                <td>2002-08-20</td>
-                                                <td>56 Nguyễn Trãi, Q.5</td>
-                                                <td>0987654321</td>
-                                                <td>b.tran@gmail.com</td>
-                                                <td>
-                                                    <button class="btn btn-warning btn-sm btnEdit" data-bs-toggle="modal" data-bs-target="#modalEditReader">
-                                                        <i class="bi bi-pencil-square"></i>
-                                                    </button>
-                                                    <button class="btn btn-danger btn-sm">
-                                                        <i class="bi bi-trash"></i>
-                                                    </button>
-                                                </td>
-                                            </tr>                                              
+                                        <tbody>
+                                            <c:forEach var="dg" items="${lstDG}">
+                                                <tr>
+                                                    <td>${dg.maDocGia}</td>
+                                                    <td>${dg.hoTen}</td>
+                                                    <td>${dg.ngaySinh}</td>
+                                                    <td>${dg.diaChi}</td>
+                                                    <td>${dg.soDienThoai}</td>
+                                                    <td>${dg.email}</td>
+                                                    <td>
+                                                        <a href="docgia?action=showEdit&maDocGia=${dg.maDocGia}" class="btn btn-warning btn-sm">
+                                                            <i class="bi bi-pencil-square"></i>
+                                                        </a>
+                                                        <a href="docgia?action=alertDelete&maDocGia=${dg.maDocGia}" class="btn btn-danger btn-sm">
+                                                            <!-- ❌ lỗi cũ: thừa dấu ngoặc kép -->
+                                                            <i class="bi bi-trash"></i>
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                            </c:forEach>
                                         </tbody>
                                     </table>
                                 </div>
@@ -98,7 +87,7 @@
                             <div class="modal-dialog modal-dialog-centered">
                                 <div class="modal-content">
                                     <form action="docgia" method="post">
-                                        <input name="action" value="add" type="hidden" />
+                                        <input name="action" value="insert" type="hidden" />
                                         <div class="modal-header bg-primary text-white">
                                             <h5 class="modal-title"><i class="bi bi-person-plus me-2"></i>Thêm độc giả</h5>
                                             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
@@ -122,68 +111,3 @@
                                             </div>
                                             <div class="mb-3">
                                                 <label class="form-label">Email</label>
-                                                <input type="email" class="form-control" name="Email">
-                                            </div>
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                                            <button type="submit" class="btn btn-primary">Lưu</button>
-                                        </div>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Modal: Sửa độc giả -->
-                        <div class="modal fade" id="modalEditReader" tabindex="-1" aria-hidden="true">
-                            <div class="modal-dialog modal-dialog-centered">
-                                <div class="modal-content">
-                                    <form>
-                                        <div class="modal-header bg-warning text-dark">
-                                            <h5 class="modal-title"><i class="bi bi-pencil-square me-2"></i>Sửa thông tin độc giả</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                        </div>
-                                        <div class="modal-body">
-                                            <div class="mb-3">
-                                                <label class="form-label">Mã độc giả</label>
-                                                <input type="text" class="form-control" id="editMaDocGia" readonly>
-                                            </div>
-                                            <div class="mb-3">
-                                                <label class="form-label">Họ tên</label>
-                                                <input type="text" class="form-control" id="editHoTen" required>
-                                            </div>
-                                            <div class="mb-3">
-                                                <label class="form-label">Ngày sinh</label>
-                                                <input type="date" class="form-control" id="editNgaySinh">
-                                            </div>
-                                            <div class="mb-3">
-                                                <label class="form-label">Địa chỉ</label>
-                                                <input type="text" class="form-control" id="editDiaChi">
-                                            </div>
-                                            <div class="mb-3">
-                                                <label class="form-label">Số điện thoại</label>
-                                                <input type="text" class="form-control" id="editSoDienThoai">
-                                            </div>
-                                            <div class="mb-3">
-                                                <label class="form-label">Email</label>
-                                                <input type="email" class="form-control" id="editEmail">
-                                            </div>
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                                            <button type="submit" class="btn btn-warning text-white">Cập nhật</button>
-                                        </div>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>      
-            </div>
-        </div>
-
-        <%@ include file="layout/footer.jsp" %>
-
-    </body>
-</html>
